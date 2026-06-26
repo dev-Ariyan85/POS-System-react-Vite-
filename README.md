@@ -1,16 +1,88 @@
-# React + Vite
+# POS Admin Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React-based admin dashboard for a Point-of-Sale (POS) system with a clean, modern UI.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 19** + **Vite 8** (JavaScript, JSX)
+- **Tailwind CSS v4** (utility-first styling with dark mode)
+- **Motion** (animations, successor to Framer Motion)
+- **lucide-react** (icons)
+- **Oxlint** (Rust-based linter)
 
-## React Compiler
+## Project Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```
+src/
+├── main.jsx              # Entry point
+├── App.jsx               # State-based router
+├── index.css             # Global styles + Tailwind
+├── layout/               # Layout components
+│   ├── Layout.jsx        # Main layout (sidebar + navbar + content)
+│   ├── Navbar.jsx        # Top navigation bar
+│   └── Sidebar.jsx       # Side navigation menu
+├── components/           # Top-level page sections
+│   ├── Dashboard.jsx
+│   ├── Sales.jsx
+│   ├── Products.jsx
+│   ├── Purchases.jsx
+│   ├── Inventory.jsx
+│   ├── Customers.jsx
+│   ├── Employees.jsx
+│   ├── Accounts.jsx
+│   ├── Reports.jsx
+│   ├── Settings.jsx
+│   ├── Users.jsx
+│   └── Notifications.jsx
+└── pages/                # Sub-page components
+    ├── sales/            # NewSales, SaleList, Returns
+    ├── products/         # AllProducts, Categories, Brands, Barcodes
+    ├── purchases/        # PurchaseOrders, Suppliers
+    ├── inventory/        # StockList, StockAdjustments, StockTransfer
+    ├── customers/        # CustomerList, CustomerGroups
+    ├── employees/        # EmployeeList, Attendance, Payroll, Schedule
+    ├── accounts/         # Expenses, Payments, Transactions
+    ├── reports/          # SalesReport, PurchaseReport, InventoryReport, ProfitLoss
+    ├── settings/         # StoreSettings, InvoiceSetup, Tax, Currency, Backup
+    ├── users/            # UsersList, Roles
+    └── notifications/    # Messages, Alerts
+```
 
-## Expanding the Oxlint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- **Dashboard** — overview with stats and charts
+- **Sales Management** — new sales, sale list, returns
+- **Product Management** — products, categories, brands, barcodes
+- **Purchase Management** — purchase orders, suppliers
+- **Inventory Management** — stock list, adjustments, transfers
+- **Customer Management** — customer list, groups
+- **Employee Management** — employee list, attendance, payroll, schedule
+- **Accounts** — expenses, payments, transactions
+- **Reports** — sales, purchase, inventory, profit/loss
+- **Settings** — store, invoice, tax, currency, backup
+- **User Management** — users list, roles
+- **Notifications** — messages, alerts
+- **Dark Mode** — toggleable with localStorage persistence
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+## Build
+
+```bash
+npm run build
+```
+
+Output will be in the `dist/` directory.
+
+## Lint
+
+```bash
+npm run lint
+```
